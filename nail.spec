@@ -44,13 +44,13 @@ renamed to Mailx.
 
 %prep
 %setup -qn mailx-%{version}
-%patch1 -p1 -b .pager~
-%patch2 -p0 -b .nostrip~
-%patch3 -p0 -b .optflags~
-%patch4 -p1 -b .optopt~
-%patch5 -p1 -b .openssl~
-%patch6 -p1 -b .openssl11~
-%patch12 -p1
+%patch 1 -p1 -b .pager~
+%patch 2 -p0 -b .nostrip~
+%patch 3 -p0 -b .optflags~
+%patch 4 -p1 -b .optopt~
+%patch 5 -p1 -b .openssl~
+%patch 6 -p1 -b .openssl11~
+%patch 12 -p1
 
 # (tpg) adapt to OpenSSL3
 grep -rl "SSLv2_client_method" * | xargs sed -i 's/SSLv2_client_method/TLS_client_method/g'
