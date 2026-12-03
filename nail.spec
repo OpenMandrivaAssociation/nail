@@ -55,11 +55,11 @@ renamed to Mailx.
 %patch 13 -p1
 
 # OpenSSL 4 dropped the version-specific client methods.
-grep -rl "SSLv2_client_method" * | xargs sed -i 's/SSLv2_client_method/TLS_client_method/g'
-grep -rl "SSLv3_client_method" * | xargs sed -i 's/SSLv3_client_method/TLS_client_method/g'
-grep -rl "TLSv1_client_method" * | xargs sed -i 's/TLSv1_client_method/TLS_client_method/g'
-grep -rl "TLSv1_1_client_method" * | xargs sed -i 's/TLSv1_1_client_method/TLS_client_method/g'
-grep -rl "TLSv1_2_client_method" * | xargs sed -i 's/TLSv1_2_client_method/TLS_client_method/g'
+grep -rl "SSLv2_client_method" * | xargs -r sed -i 's/SSLv2_client_method/TLS_client_method/g'
+grep -rl "SSLv3_client_method" * | xargs -r sed -i 's/SSLv3_client_method/TLS_client_method/g'
+grep -rl "TLSv1_client_method" * | xargs -r sed -i 's/TLSv1_client_method/TLS_client_method/g'
+grep -rl "TLSv1_1_client_method" * | xargs -r sed -i 's/TLSv1_1_client_method/TLS_client_method/g'
+grep -rl "TLSv1_2_client_method" * | xargs -r sed -i 's/TLSv1_2_client_method/TLS_client_method/g'
 
 %build
 %serverbuild
