@@ -1,0 +1,24 @@
+OpenSSL 4 hides ASN1_STRING members. Read SAN bytes through the accessor.
+--- mailx-12.4/openssl.c
++++ mailx-12.4/openssl.c
+@@ -345,9 +345,9 @@
+ 				if (verbose)
+ 					fprintf(stderr,
+ 						"Comparing DNS name: \"%s\"\n",
+-						gen->d.ia5->data);
++						ASN1_STRING_get0_data(gen->d.ia5));
+ 				if (rfc2595_hostname_match(server,
+-						(char *)gen->d.ia5->data)
++						(char *)ASN1_STRING_get0_data(gen->d.ia5))
+ 						== OKAY)
+ 					goto found;
+ 			}
+@@ -613,7 +613,7 @@
+ 							"address: %s\"\n",
+ 							data);
+ 					if (!asccasecmp((char *)
+-							gen->d.ia5->data,
++							ASN1_STRING_get0_data(gen->d.ia5),
+ 							sender))
+ 						goto found;
+ 				}

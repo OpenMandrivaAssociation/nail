@@ -25,6 +25,7 @@ Patch9:		0004-globname-Invoke-wordexp-with-WRDE_NOCMD.patch
 Patch10:	nail-12.4-no-sslv2.patch
 Patch11:	nail-2.4-openssl11.patch
 Patch12:	https://src.fedoraproject.org/rpms/mailx/raw/master/f/mailx-12.5-openssl.patch
+Patch13:	mailx-12.4-openssl4.patch
 BuildRequires:	make
 BuildRequires:	pkgconfig(openssl)
 Provides:	mailx = %{EVRD}
@@ -51,10 +52,14 @@ renamed to Mailx.
 %patch 5 -p1 -b .openssl~
 %patch 6 -p1 -b .openssl11~
 %patch 12 -p1
+%patch 13 -p1
 
-# (tpg) adapt to OpenSSL3
+# OpenSSL 4 dropped the version-specific client methods.
 grep -rl "SSLv2_client_method" * | xargs sed -i 's/SSLv2_client_method/TLS_client_method/g'
 grep -rl "SSLv3_client_method" * | xargs sed -i 's/SSLv3_client_method/TLS_client_method/g'
+grep -rl "TLSv1_client_method" * | xargs sed -i 's/TLSv1_client_method/TLS_client_method/g'
+grep -rl "TLSv1_1_client_method" * | xargs sed -i 's/TLSv1_1_client_method/TLS_client_method/g'
+grep -rl "TLSv1_2_client_method" * | xargs sed -i 's/TLSv1_2_client_method/TLS_client_method/g'
 
 %build
 %serverbuild
