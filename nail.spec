@@ -3,19 +3,17 @@
 
 Summary:	A MIME capable implementation of the mailx command
 Name:		nail
-Version:	12.4
-Release:	33
+Version:	12.5
+Release:	1
 License:	BSD
 Group:		Networking/Mail
 Url:		https://heirloom.sourceforge.net/mailx.html
-Source0:	http://prdownloads.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
+Source0:	https://snapshot.debian.org/archive/debian/20150101T000000Z/pool/main/h/heirloom-mailx/heirloom-mailx_12.5.orig.tar.gz#/heirloom-mailx-%{version}.tar.gz
 # (mpol) 11.25 set PAGER to less, Mandriva doesn't provide pg
 Patch1:		nail-11.25-pager.patch
 Patch2:		mailx-12.4-nostrip.diff
 Patch3:		mailx-12.4-optflags.diff
 Patch4:		nail_optopt.patch
-# patch from Fedora to make it build with openssl
-Patch5:		mailx-12.4-openssl.patch
 # patches 6-9 fix security issues, including CVE-2004-2771
 # http://openwall.com/lists/oss-security/2014/12/16/12
 Patch6:		0001-outof-Introduce-expandaddr-flag.patch
@@ -44,12 +42,11 @@ Since version 12.0 Nail has been integrated into the Heirloom project,
 renamed to Mailx.
 
 %prep
-%setup -qn mailx-%{version}
+%setup -qn heirloom-mailx-%{version}
 %patch 1 -p1 -b .pager~
 %patch 2 -p0 -b .nostrip~
 %patch 3 -p0 -b .optflags~
 %patch 4 -p1 -b .optopt~
-%patch 5 -p1 -b .openssl~
 %patch 6 -p1 -b .openssl11~
 %patch 12 -p1
 %patch 13 -p1
